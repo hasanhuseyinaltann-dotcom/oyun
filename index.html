@@ -97,7 +97,7 @@ window.FB_CONFIG={apiKey:"AIzaSyBDD9zBzTfuaOgxPhJPnWHf6UPNhR72JXA",authDomain:"o
   var desc0=Object.getOwnPropertyDescriptor(HTMLScriptElement.prototype,'src');
   var errs=0;
   function errBox(){ if(document.getElementById('__err')) return; var d=document.createElement('div'); d.id='__err'; d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;font:12px/1.35 monospace;color:#fff;background:rgba(160,0,40,.88);padding:6px 8px;border-radius:8px;white-space:pre-wrap;display:none;pointer-events:auto;max-height:30vh;overflow:auto'; d.onclick=function(){ d.style.display='none'; }; document.body.appendChild(d); }
-  function showErr(t){ if(++errs>6) return; errBox(); var d=document.getElementById('__err'); d.style.display='block'; d.textContent+=(d.textContent?'\n':'')+'⚠ '+t; }
+  function showErr(t){ if(/NotFoundError|ResizeObserver|Script error|AbortError|play\(\) request/.test(String(t))) return; if(++errs>6) return; errBox(); var d=document.getElementById('__err'); d.style.display='block'; d.textContent+=(d.textContent?'\n':'')+'⚠ '+t; }
   window.addEventListener('error',function(e){ showErr((e.message||'hata')+(e.filename?' @'+String(e.filename).split('/').pop()+':'+e.lineno:'')); });
   window.addEventListener('unhandledrejection',function(e){ showErr('(p) '+(e.reason&&e.reason.message||e.reason)); });
 
